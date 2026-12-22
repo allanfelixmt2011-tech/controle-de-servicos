@@ -1,0 +1,56 @@
+CONTROLE DE SERVIÇOS — COMO PUBLICAR E ATIVAR
+
+O que este projeto já faz:
+- Login por e-mail e senha usando Supabase Auth.
+- Registra serviços recebidos em duas categorias:
+  VERDE: alinhamento e balanceamento (desconta 35%).
+  VERMELHO: mecânica (desconta 50%).
+- Histórico por mês, busca por placa/descrição e exclusão de lançamentos.
+- Os dados ficam no banco de dados online da sua conta Supabase.
+- Interface adaptada para iPhone.
+
+IMPORTANTE:
+O projeto ainda NÃO está conectado à sua conta e NÃO está publicado. Para ativar, você precisa criar/autorizar as contas abaixo. Não compartilhe sua senha nem chaves secretas comigo.
+
+ETAPA 1 — Criar banco e login
+1. Entre em https://supabase.com/ e crie uma conta.
+2. Crie um projeto chamado controle-de-servicos (guarde a senha do banco em local seguro).
+3. No painel do projeto, abra SQL Editor > New query.
+4. Abra o arquivo supabase.sql deste pacote, copie todo o conteúdo e execute no SQL Editor.
+5. Vá em Authentication > Sign In / Providers e deixe Email habilitado.
+6. Vá em Authentication > Users e use Add user para criar seu próprio e-mail e senha. Se aparecer a opção de confirmar e-mail, confirme o usuário pelo fluxo do Supabase ou desative confirmação de e-mail apenas se entender o impacto de segurança e for um projeto privado.
+7. Vá em Project Settings > API (ou Data API) e copie Project URL e a chave publishable/anon (NUNCA use service_role ou secret key no navegador).
+
+ETAPA 2 — Conectar o site
+1. Abra app.js em um editor de texto.
+2. Substitua:
+   COLE_A_URL_DO_PROJETO
+   pela Project URL do Supabase.
+3. Substitua:
+   COLE_A_CHAVE_ANON_PUBLICA
+   pela chave publishable/anon pública do Supabase.
+4. Salve app.js.
+
+ETAPA 3 — Publicar o site
+1. Crie conta em https://vercel.com/ e entre.
+2. Crie um repositório no GitHub em https://github.com/ (pode ser privado).
+3. Envie todos os arquivos desta pasta para o repositório.
+4. Na Vercel, escolha Add New > Project e importe esse repositório.
+5. Framework Preset: Other. Build Command e Output Directory podem ficar vazios; Root Directory é a pasta do projeto.
+6. Clique Deploy. A Vercel vai fornecer um endereço HTTPS para seu site.
+
+ETAPA 4 — Usar no iPhone
+1. Abra o endereço publicado no Safari.
+2. Toque no botão Compartilhar.
+3. Escolha "Adicionar à Tela de Início".
+4. Abra pelo ícone Controle de Serviços.
+
+SEGURANÇA E CUIDADOS
+- Nunca coloque a chave service_role ou qualquer chave secreta em app.js.
+- O banco usa Row Level Security (RLS): cada usuário autenticado só pode consultar e alterar os próprios lançamentos.
+- Ative autenticação por e-mail e use uma senha forte e exclusiva.
+- Faça exportações/backup periódicos pelo Supabase.
+- Este projeto não possui recuperação de senha personalizada, exportação de relatório, edição de lançamento nem sincronização offline de novos registros nesta primeira versão.
+- O ícone de instalação e o cache ajudam na experiência, mas é necessário internet para login e salvar/consultar dados no banco.
+
+Se precisar de ajuda, envie uma captura da tela do passo em que estiver (ocultando e-mail, senhas e chaves).

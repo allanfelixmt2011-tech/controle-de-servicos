@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111936">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Controle de Serviços">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Controle de Serviços</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="top">
+    <div><div class="eyebrow">OFICINA MECÂNICA</div><h1>Controle De Serviços</h1></div>
+    <button id="logoutBtn" class="ghost hidden">Sair</button>
+  </header>
+
+  <main>
+    <section id="setupNotice" class="notice hidden">
+      <h2>Configuração necessária</h2>
+      <p>O sistema está pronto, mas precisa ser conectado ao seu banco de dados Supabase antes de criar seu login e sincronizar os lançamentos.</p>
+      <p>Abra o arquivo <b>LEIA-ME.txt</b> que acompanha este projeto e siga o passo a passo.</p>
+    </section>
+
+    <section id="authView" class="panel">
+      <h2>Acessar minha oficina</h2>
+      <p class="muted">Entre com seu e-mail e senha.</p>
+      <form id="loginForm">
+        <label>E-mail<input id="email" type="email" autocomplete="username" required placeholder="seuemail@exemplo.com"></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
+        <button class="primary" type="submit">Entrar</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+    </section>
+
+    <section id="appView" class="hidden">
+      <section class="summary">
+        <div class="summary-head"><div><span class="eyebrow light">FATURAMENTO RECEBIDO</span><h2 id="monthTotal">R$ 0,00</h2></div>
+          <label class="month-label">Mês<input type="month" id="monthFilter"></label>
+        </div>
+        <div class="totals">
+          <article class="green-card"><span>ALINHAMENTO + BALANCEAMENTO</span><strong id="greenTotal">R$ 0,00</strong><small>35%: <b id="greenCut">R$ 0,00</b></small><small>Restante: <b id="greenNet">R$ 0,00</b></small></article>
+          <article class="red-card"><span>MECÂNICA</span><strong id="redTotal">R$ 0,00</strong><small>50%: <b id="redCut">R$ 0,00</b></small><small>Restante: <b id="redNet">R$ 0,00</b></small></article>
+        </div>
+        <div class="net-line"><span>Total restante após percentuais</span><strong id="netTotal">R$ 0,00</strong></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><h2>Novo serviço recebido</h2></div>
+        <form id="serviceForm">
+          <label>Setor<select id="category" required><option value="green">🟢 Alinhamento e balanceamento</option><option value="red">🔴 Mecânica</option></select></label>
+          <label>Descrição do serviço<input id="description" required maxlength="120" placeholder="Ex.: Alinhamento, troca de óleo, suspensão"></label>
+          <label>Placa do veículo (opcional)<input id="plate" maxlength="12" placeholder="ABC1D23"></label>
+          <div class="two">
+            <label>Valor recebido (R$)<input id="amount" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+            <label>Data<input id="serviceDate" required type="date"></label>
+          </div>
+          <button class="primary" type="submit">Salvar serviço</button>
+          <p id="saveMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><h2>Histórico do mês</h2><span id="serviceCount" class="pill">0 serviços</span></div>
+        <input id="searchPlate" class="search" placeholder="Buscar por placa ou descrição">
+        <div id="serviceList" class="service-list"><p class="muted">Carregando lançamentos...</p></div>
+      </section>
+      <p class="footnote">Os valores são registrados como recebidos. Percentuais configurados: 35% no setor verde e 50% no setor vermelho.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
